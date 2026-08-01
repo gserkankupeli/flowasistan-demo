@@ -1,0 +1,26 @@
+# Never commit real credentials or unredacted exports
+.env
+.env.*
+*.key
+*.pem
+credentials*.json
+service-account*.json
+*-unredacted.json
+*.raw.json
+
+# n8n local data
+.n8n/
+n8n-data/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
