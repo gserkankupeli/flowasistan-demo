@@ -37,9 +37,8 @@ The dashed line worth noticing is between **Send Telegram reply** and
 **Classify + summarise**: the patient already has their answer before any CRM
 work starts. Everything after the reply is bookkeeping, so a failure in
 classification, category lookup or the database cannot delay or swallow a
-response. This is deliberate — it has already paid off in production, when the
-classifier's API quota ran out and users kept getting answers while only the
-CRM logging failed.
+response. This is deliberate — it has already paid off, when the classifier's API
+quota ran out and users kept getting answers while only the CRM logging failed.
 
 ## State
 

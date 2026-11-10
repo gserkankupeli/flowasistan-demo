@@ -6,9 +6,10 @@ A Telegram bot for a small dental clinic: it answers patient questions from a
 vector-backed knowledge base, books appointments into Google Calendar, and
 writes every conversation into a CRM as a summarised, categorised lead.
 
-This is a working system, not a demo build. What is published here is the
-production n8n export with secrets stripped, plus the JavaScript that runs
-inside it, the database schema, and the conversation design.
+This is the public demo version of an assistant used at a real dental clinic;
+the clinic is replaced by the fictional Meridian Dental. What is published here
+is the n8n export with secrets stripped, plus the JavaScript that runs inside
+it, the database schema, and the conversation design.
 
 ---
 
@@ -125,8 +126,8 @@ against.
 
 **The reply is not blocked on the CRM.** The patient is answered first;
 classification, summarisation and database writes all happen after the message
-is sent. When the classifier's API quota ran out in production, patients kept
-getting answers and only the analytics fell behind.
+is sent. When the classifier's API quota ran out, patients kept getting
+answers and only the analytics fell behind.
 
 Full flow, state model and fallback rules: **[docs/conversation-flow.md](docs/conversation-flow.md)**
 Worked examples including fallback and emergency handling: **[docs/sample-transcript.md](docs/sample-transcript.md)**
@@ -145,6 +146,24 @@ emergencies land in it, ordinary answered questions do not.
 
 Aggregate view over the same data: volume by day and by channel. The figures
 shown are demo data, not production metrics.
+
+---
+
+## Setup / Import
+
+1. Create the database: run `db/schema.sql` on a Supabase / Postgres instance.
+   It creates the CRM tables, the `documents` table with the pgvector
+   extension, the `match_documents` function, and `chat_storage`.
+2. Import the workflow: in n8n, import `workflow/telegram-chatbot.workflow.json`.
+3. Replace the `<PLACEHOLDER>` tokens in the imported nodes with your own
+   values: bot token, credential ids, GCP project id, calendar id, Drive folder
+   ids and webhook ids (the full list is under "About the workflow export").
+4. Create the credentials the nodes use in n8n: Telegram, Postgres, Supabase,
+   Google Drive (OAuth2), Google Calendar (OAuth2), Google Service Account
+   (the Vertex AI chat and embedding nodes) and Google Gemini (PaLM) API (the
+   "Transcribe Voice (Gemini)" and "Classify And Summarize (Gemini)" nodes).
+5. The three Code nodes are also kept as readable files in `src/`.
+6. Activate the workflow and send `/start` to your bot.
 
 ---
 
@@ -193,9 +212,10 @@ still imports and runs.
 - **Telegram Bot API** via webhook, not polling. `sendChatAction` fires before
   the agent runs so the typing indicator appears during the two to four seconds
   the model takes.
-- **Google Vertex AI (Gemini 2.5 Flash)** for the agent, the classifier and
-  voice transcription. Voice notes are downloaded from Telegram and transcribed
-  into the same text path, so voice and text are one flow rather than two.
+- **Google Vertex AI (Gemini 2.5 Flash)** for the agent, and the **Gemini API**
+  for the classifier and voice transcription. Voice notes are downloaded from
+  Telegram and transcribed into the same text path, so voice and text are one
+  flow rather than two.
 - **Supabase / Postgres** for both the CRM tables and the pgvector knowledge
   base, with `chat_storage` holding a ten-turn window per chat id.
 - **Google Calendar** as the booking system of record, exposed to the agent as
