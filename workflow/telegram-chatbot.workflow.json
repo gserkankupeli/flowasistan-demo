@@ -979,7 +979,7 @@
             },
             {
               "fieldId": "summary",
-              "fieldValue": "={{ $('Parse Classification JSON').item.json.ozet }}"
+              "fieldValue": "={{ $('Parse Classification JSON').item.json.summary }}"
             },
             {
               "fieldId": "category_id",
@@ -1016,7 +1016,7 @@
             {
               "keyName": "name",
               "condition": "eq",
-              "keyValue": "={{ $json.kategori_adi }}"
+              "keyValue": "={{ $json.category_name }}"
             }
           ]
         }
@@ -1411,7 +1411,7 @@
           "conditions": [
             {
               "id": "92121a56-fb98-4465-b73d-6f65619b5958",
-              "leftValue": "={{ $('Parse Classification JSON').item.json.randevu_var }}",
+              "leftValue": "={{ $('Parse Classification JSON').item.json.has_appointment }}",
               "rightValue": true,
               "operator": {
                 "type": "boolean",
@@ -1420,7 +1420,7 @@
             },
             {
               "id": "0468ffa0-1142-40ba-bb69-2019e01d808a",
-              "leftValue": "={{ $('Parse Classification JSON').item.json.kategori_adi }}",
+              "leftValue": "={{ $('Parse Classification JSON').item.json.category_name }}",
               "rightValue": "Completed",
               "operator": {
                 "type": "string",
@@ -1457,15 +1457,15 @@
             },
             {
               "fieldId": "doctor_name",
-              "fieldValue": "={{ $('Parse Classification JSON').item.json.doktor }}"
+              "fieldValue": "={{ $('Parse Classification JSON').item.json.doctor }}"
             },
             {
               "fieldId": "treatment",
-              "fieldValue": "={{ $('Parse Classification JSON').item.json.tedavi }}"
+              "fieldValue": "={{ $('Parse Classification JSON').item.json.treatment }}"
             },
             {
               "fieldId": "appointment_date",
-              "fieldValue": "={{ $('Parse Classification JSON').item.json.randevu_tarihi }}"
+              "fieldValue": "={{ $('Parse Classification JSON').item.json.appointment_date }}"
             },
             {
               "fieldId": "status",
